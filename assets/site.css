@@ -20,22 +20,19 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  height: 100%;
-}
-
 html {
+  height: 100%;
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
+  min-height: 100%;
   font-family: Garamond, "Times New Roman", serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -119,10 +116,11 @@ img {
   border-radius: 10px;
   padding: 8px 10px;
   cursor: pointer;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 42px;
+  gap: 4px;
+  height: 44px;
   width: 48px;
   color: var(--text);
   flex: 0 0 auto;
@@ -130,10 +128,10 @@ img {
 
 .hamburger .bar {
   display: block;
+  flex-shrink: 0;
   width: 22px;
   height: 2px;
   background: var(--text);
-  margin: 4px 0;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
@@ -150,6 +148,11 @@ img {
 }
 
 @media (max-width: 768px) {
+  .nav {
+    background: #0b0f14;
+    backdrop-filter: none;
+  }
+
   .hamburger {
     display: inline-flex;
   }
@@ -161,21 +164,29 @@ img {
     display: none;
     flex-direction: column;
     gap: 8px;
-    background: rgba(11, 15, 20, 0.96);
+    background: #0b0f14;
     border: 1px solid var(--border);
     border-radius: var(--r-lg);
     padding: 12px;
     width: min(86vw, 360px);
     box-shadow: var(--shadow);
     z-index: 100;
-    max-height: calc(100dvh - 82px);
+    max-height: calc(100vh - 96px);
+    max-height: calc(100dvh - 96px);
     overflow-y: auto;
+    overscroll-behavior-y: contain;
   }
 
   .nav-links a {
+    flex-shrink: 0;
+    color: var(--text);
     padding: 10px 12px;
     border-radius: 8px;
     width: 100%;
+  }
+
+  .nav-links .cta {
+    text-align: center;
   }
 
   .nav-links.open {
@@ -266,17 +277,13 @@ img {
 
   .hamburger {
     width: 44px;
-    height: 40px;
     padding: 7px 9px;
   }
 
   .nav-links {
+    left: 16px;
     right: 16px;
-    width: calc(100vw - 32px);
-  }
-
-  .nav-links .cta {
-    text-align: center;
+    width: auto;
   }
 
   .section {

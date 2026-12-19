@@ -26,12 +26,14 @@ function initHamburgerMenu() {
     menu.classList.remove("open");
     button.classList.remove("active");
     button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Open menu");
   };
 
   const toggleMenu = () => {
     const isOpen = menu.classList.toggle("open");
     button.classList.toggle("active", isOpen);
     button.setAttribute("aria-expanded", String(isOpen));
+    button.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
   };
 
   button.addEventListener("click", toggleMenu);
@@ -43,10 +45,13 @@ function initHamburgerMenu() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && menu.classList.contains("open")) {
       closeMenu();
+      button.focus();
     }
   });
+
+  window.matchMedia("(max-width: 768px)").addEventListener("change", closeMenu);
 
   menu.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", closeMenu);
