@@ -57,16 +57,20 @@
     </section>
 
     <div class="report-card">
-      <h3>Space Manufacturing - Fall 2025</h3>
-      <p>Industrials coverage on emerging aerospace manufacturing and sector positioning.</p>
+      <h3>Power Infrastructure &amp; Grid Modernization - Fall 2026</h3>
+      <p>Industrials research on power infrastructure and electric grid modernization.</p>
     </div>
     <div class="report-card">
-      <h3>Retail - Fall 2025</h3>
-      <p>Real estate research on retail fundamentals, leasing trends, and valuation dynamics.</p>
+      <h3>Healthcare Real Estate - Fall 2026</h3>
+      <p>Real estate research focused on healthcare properties.</p>
     </div>
     <div class="report-card">
-      <h3>Financial Payments - Fall 2025</h3>
-      <p>Technology coverage on payment infrastructure, growth drivers, and competitive landscape.</p>
+      <h3>Data Infrastructure - Fall 2026</h3>
+      <p>Technology coverage of data infrastructure.</p>
+    </div>
+    <div class="report-card">
+      <h3>Travel &amp; Leisure - Fall 2026</h3>
+      <p>Consumer research on the travel and leisure sector.</p>
     </div>
   </main>
 
@@ -81,7 +85,12 @@
   </footer>
 
   <script>
+    // Reports are listed newest term first.
     const REPORTS = [
+      { id: 'power-infrastructure-and-grid-modernization-fall-2026', title: 'Power Infrastructure & Grid Modernization - Fall 2026', term: 'Fall 2026', tags: ['industrials', 'power infrastructure', 'grid modernization'], url: 'reports/Industrials/Power Infrastructure and Grid Modernization - Fall 2026.pdf' },
+      { id: 'healthcare-real-estate-fall-2026', title: 'Healthcare Real Estate - Fall 2026', term: 'Fall 2026', tags: ['real estate', 'healthcare'], url: 'reports/Real Estate/Healthcare Real Estate - Fall 2026.pdf' },
+      { id: 'data-infrastructure-fall-2026', title: 'Data Infrastructure - Fall 2026', term: 'Fall 2026', tags: ['technology', 'data infrastructure'], url: 'reports/Technology/Data Infrastructure - Fall 2026.pdf' },
+      { id: 'travel-and-leisure-fall-2026', title: 'Travel & Leisure - Fall 2026', term: 'Fall 2026', tags: ['consumer', 'travel', 'leisure'], url: 'reports/Consumer/Travel and Leisure - Fall 2026.pdf' },
       { id: 'space-manufacturing-fall-2025', title: 'Space Manufacturing - Fall 2025', date: '2025-11-01', tags: ['industrials', 'aerospace'], url: 'reports/Industrials/Space Manufacturing - Fall 2025.pdf' },
       { id: 'retail-fall-2025', title: 'Retail - Fall 2025', date: '2025-11-01', tags: ['real estate', 'retail'], url: 'reports/Real Estate/Retail - Fall 2025.pdf' },
       { id: 'financial-payments-fall-2025', title: 'Financial Payments - Fall 2025', date: '2025-11-01', tags: ['technology', 'payments'], url: 'reports/Technology/Financial Payments - Fall 2025.pdf' },
@@ -103,13 +112,12 @@
       listEl.innerHTML = '';
       REPORTS
         .filter(r => !f || r.title.toLowerCase().includes(f) || (r.tags||[]).some(t=>t.toLowerCase().includes(f)))
-        .sort((a,b)=> new Date(b.date)-new Date(a.date))
         .forEach(r=>{
           const item = document.createElement('button');
           item.type = 'button';
           item.className = 'item';
           item.setAttribute('role','listitem');
-          item.innerHTML = `<div class="item-title">${r.title}</div><div class="item-meta">${fmt(r.date)} · ${(r.tags||[]).join(' • ')}</div>`;
+          item.innerHTML = `<div class="item-title">${r.title}</div><div class="item-meta">${r.term || fmt(r.date)} · ${(r.tags||[]).join(' • ')}</div>`;
           item.addEventListener('click', ()=> loadReport(r.id));
           listEl.appendChild(item);
         });
