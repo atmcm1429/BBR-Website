@@ -31,7 +31,7 @@ p.lead {
 
 .viewer-wrap {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 300px minmax(0, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -153,6 +153,19 @@ p.lead {
   background: #0a1230;
 }
 
+.report-cover {
+  display: none;
+  background: #0a1230;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.report-cover img {
+  width: min(100%, 640px);
+  height: auto;
+  margin: 0 auto;
+}
+
 .report-card {
   background: var(--reports-panel);
   border: 1px solid var(--reports-border);
@@ -178,7 +191,15 @@ p.lead {
 
 @media (max-width: 900px) {
   .viewer-wrap {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdf-frame {
+    display: none;
+  }
+
+  .report-cover {
+    display: block;
   }
 }
 
@@ -225,11 +246,6 @@ p.lead {
   .controls .btn {
     justify-content: center;
     min-height: 44px;
-  }
-
-  .pdf-frame {
-    height: 62dvh;
-    min-height: 420px;
   }
 
   .report-card {

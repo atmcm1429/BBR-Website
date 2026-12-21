@@ -30,7 +30,7 @@
 
   <main class="container">
     <h1>Research Reports</h1>
-    <p class="lead">Browse reports in the sidebar and view the PDF inline. Use <em>Open</em> to pop out in a new tab or <em>Download</em> to save.</p>
+    <p class="lead">Select a report to preview it. Use <em>Open</em> to read the full PDF in a new tab or <em>Download</em> to save.</p>
 
     <section class="viewer-wrap">
       <aside class="sidebar">
@@ -50,6 +50,9 @@
           </div>
         </div>
         <iframe id="pdfFrame" class="pdf-frame" title="Report PDF Viewer" src="about:blank"></iframe>
+        <a id="reportCover" class="report-cover" target="_blank" rel="noopener" hidden>
+          <img id="reportCoverImage" alt="Report first page preview" />
+        </a>
         <noscript>
           <div class="report-card"><p>JavaScript is required to load the viewer. You can still <a href="#">download reports</a>.</p></div>
         </noscript>
@@ -102,6 +105,10 @@
 
     const listEl = document.getElementById('reportList');
     const frame = document.getElementById('pdfFrame');
+    const cover = document.getElementById('reportCover');
+    const coverImage = document.getElementById('reportCoverImage');
+    const mobileViewer = window.matchMedia('(max-width: 900px)');
+    let selectedReport;
     const titleEl = document.getElementById('viewerTitle');
     const openBtn = document.getElementById('openBtn');
     const downloadBtn = document.getElementById('downloadBtn');
@@ -128,11 +135,28 @@
       return url + hash;
     }
 
+    function renderViewer(){
+      if (!selectedReport) return;
+      if (mobileViewer.matches) {
+        frame.removeAttribute('src');
+        cover.href = selectedReport.url;
+        coverImage.src = selectedReport.url.replace(/^reports\//, 'assets/images/report-previews/').replace(/\.pdf$/, '.webp');
+        coverImage.alt = selectedReport.title + ' — first page preview';
+        cover.hidden = false;
+      } else {
+        cover.hidden = true;
+        frame.src = pdfSrc(selectedReport.url);
+      }
+    }
+
+    mobileViewer.addEventListener('change', renderViewer);
+
     function loadReport(id){
       const r = REPORTS.find(x=>x.id===id);
       if(!r) return;
       titleEl.textContent = r.title;
-      frame.src = pdfSrc(r.url);
+      selectedReport = r;
+      renderViewer();
       openBtn.disabled = false;
       openBtn.onclick = () => window.open(r.url, '_blank','noopener');
       downloadBtn.href = r.url;
